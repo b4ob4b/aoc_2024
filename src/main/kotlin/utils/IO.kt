@@ -32,9 +32,22 @@ object IO {
     private val resourcesPath = "$basePath/src/main/resources"
     private val sourceCodePath = "$basePath/src/main/kotlin"
 
-    fun readFile(day: Int, dataType: DataType): String {
+    /**
+     * Reads the data file of a day. Returns null (and logs a warning) if the file is missing or empty.
+     */
+    fun readFile(day: Int, dataType: DataType): String? {
         val filePath = "$resourcesPath/$day/${dataType.path}.txt"
-        return File(filePath).readText()
+        val file = File(filePath)
+        if (!file.exists()) {
+            System.err.println("WARNING: Day $day: file '$filePath' does not exist.")
+            return null
+        }
+        val text = file.readText()
+        if (text.isBlank()) {
+            System.err.println("WARNING: Day $day: file '$filePath' is empty.")
+            return null
+        }
+        return text
     }
 
     fun createNewDay(day: Int, createInputFiles: Boolean = true) {

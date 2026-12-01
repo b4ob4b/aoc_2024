@@ -22,3 +22,16 @@ Here you find my solutions written in Kotlin:
 * [Day 18: RAM Run](src/main/kotlin/Day18.kt)
 * [Day 20: Race Condition](src/main/kotlin/Day20.kt)
 * [Day 22: Monkey Market](src/main/kotlin/Day22.kt)
+
+## Running a day
+
+Requires a JDK (17 or newer). Gradle itself is downloaded by the included wrapper.
+
+Run a single day from the project folder with the `day` task, passing the day number via `-Pn`:
+
+```
+./gradlew day -Pn=1     # runs Day01
+./gradlew day -Pn=12    # runs Day12
+```
+
+Without `-Pn`, Day 1 is run.

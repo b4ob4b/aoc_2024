@@ -1,5 +1,6 @@
 package utils
 
+import kotlin.system.exitProcess
 import kotlin.system.measureNanoTime
 
 abstract class Day(
@@ -11,7 +12,11 @@ abstract class Day(
     private val day = this.javaClass.simpleName.replace(Regex("Day|Test"), "").toInt()
 
     private val displayName = "Year $year - Day ${day.format(2, '0')}: $name"
-    val input = IO.readFile(day, dataType.invoke())
+    // Without data the subclass cannot parse its input, so stop cleanly after the warning from IO.readFile.
+    val input = IO.readFile(day, dataType.invoke()) ?: run {
+        System.err.println("Skipping day $day because no data is available.")
+        exitProcess(0)
+    }
     val isTest = dataType.invoke() != WithInputData
 
     fun solve() {

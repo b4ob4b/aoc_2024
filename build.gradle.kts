@@ -24,3 +24,13 @@ tasks.test {
 application {
     mainClass.set("MainKt")
 }
+
+// Run a single day: ./gradlew day -Pn=5   (starts Day05.kt)
+tasks.register<JavaExec>("day") {
+    group = "application"
+    description = "Runs the main() of a single day, e.g. -Pn=5"
+    val n = (project.findProperty("n") as String?)?.padStart(2, '0') ?: "01"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("Day${n}Kt")
+    standardInput = System.`in`
+}
